@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Catthode Starship prompt preview</title>
+  <desc id="desc">A black terminal showing Catthode-colored Starship prompts.</desc>
+  <rect width="1200" height="520" rx="22" fill="#000"/>
+  <rect x="20" y="20" width="1160" height="480" rx="18" fill="#0b0b0b" stroke="#2d2d2d"/>
+  <circle cx="58" cy="54" r="8" fill="#ff6b6b"/><circle cx="86" cy="54" r="8" fill="#ffb86c"/><circle cx="114" cy="54" r="8" fill="#b9d665"/>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="25">
+    <text x="54" y="132" fill="#9cd9e6">~/code/catthode/starship</text><text x="444" y="132" fill="#eba4be">git:main</text><text x="574" y="132" fill="#ffb86c">+3</text><text x="1060" y="132" fill="#d9b98c">took 2s</text>
+    <text x="54" y="178" fill="#b9d665">&gt;</text><text x="88" y="178" fill="#fff"> starship prompt</text>
+    <text x="54" y="252" fill="#9cd9e6">~/code/catthode/firefox</text><text x="414" y="252" fill="#eba4be">git:main</text><text x="544" y="252" fill="#b9d665">clean</text>
+    <text x="54" y="298" fill="#b9d665">&gt;</text><text x="88" y="298" fill="#fff"> web-ext lint</text>
+    <text x="54" y="372" fill="#9cd9e6">~/home</text><text x="1060" y="372" fill="#d9b98c">took 1s</text>
+    <text x="54" y="418" fill="#ff6b6b">&gt;</text><text x="88" y="418" fill="#757575"> _</text>
+  </g>
+</svg>

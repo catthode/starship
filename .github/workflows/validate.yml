@@ -1,0 +1,49 @@
+name: Validate palette and preset
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  starship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Parse TOML and validate palette parity
+        run: |
+          python - <<'PY'
+          import pathlib
+          import tomllib
+
+          preset = tomllib.loads(pathlib.Path("starship.toml").read_text())
+          palette = tomllib.loads(pathlib.Path("themes/catthode.toml").read_text())
+          assert preset["palette"] == "catthode"
+          assert preset["palettes"]["catthode"] == palette["palettes"]["catthode"]
+          assert len(palette["palettes"]["catthode"]) == 17
+          print("TOML and palette parity passed")
+          PY
+      - name: Install Starship on disposable runner
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://starship.rs/install.sh -o "$RUNNER_TEMP/install-starship.sh"
+          sh "$RUNNER_TEMP/install-starship.sh" --yes --bin-dir "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Validate and render representative shells
+        env:
+          STARSHIP_CONFIG: ${{ github.workspace }}/starship.toml
+          STARSHIP_CACHE: ${{ runner.temp }}/starship-cache
+        run: |
+          starship print-config >/dev/null
+          for shell in bash zsh fish powershell; do
+            starship prompt --terminal-width 100 > "prompt-$shell.ansi"
+            test -s "prompt-$shell.ansi"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rendered-prompts
+          path: prompt-*.ansi
