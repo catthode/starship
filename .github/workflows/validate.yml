@@ -30,6 +30,7 @@ jobs:
           PY
       - name: Install Starship on disposable runner
         run: |
+          mkdir -p "$RUNNER_TEMP/bin"
           curl --proto '=https' --tlsv1.2 -sSf https://starship.rs/install.sh -o "$RUNNER_TEMP/install-starship.sh"
           sh "$RUNNER_TEMP/install-starship.sh" --yes --bin-dir "$RUNNER_TEMP/bin"
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
