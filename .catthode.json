@@ -1,5 +1,12 @@
 {
   "name": "Starship",
-  "icon": "fa-solid fa-rocket",
-  "description": "Catthode palette and ready-to-use prompt preset for Starship."
+  "description": "Catthode palette and a ready-to-use cross-shell prompt preset.",
+  "keywords": "starship shell terminal prompt bash zsh fish powershell",
+  "icon": {
+    "glyph": "✶"
+  },
+  "install": {
+    "text": "Use starship.toml as STARSHIP_CONFIG",
+    "copy": "git clone https://github.com/catthode/starship"
+  }
 }
